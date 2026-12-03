@@ -15,6 +15,10 @@ models never saw.
 - **A decision API** (FastAPI, Docker, Cloud Run) that returns approve / refer / decline with genuine
   reasons, and monitors drift with PSI.
 
+**Live API:** [credit-decision-api on Google Cloud Run](https://credit-decision-api-z5qxmpvtga-nw.a.run.app/docs).
+Open **POST /decision → Try it out**, edit the example application, and press **Execute** to get a decision
+with its reasons. The service scales to zero when idle, so the first request can take a few seconds.
+
 ## Results at a glance
 
 | | |

@@ -2,6 +2,7 @@
 
     uvicorn creditscore.api.app:app --app-dir src --port 8080
 
+GET  /              redirects to /docs (interactive documentation)
 POST /decision      one application -> approve / refer / decline, PD, reasons, minimum rate to approve
 GET  /monitoring    score and input stability of recent applications against the development sample
 GET  /model         what the model is, how it was trained and tested
@@ -16,6 +17,7 @@ from typing import Literal
 
 import numpy as np
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
 from ..decision import MODEL_PATH, DecisionEngine
@@ -51,6 +53,12 @@ class Application(BaseModel):
     total_acc: int = Field(default=20, ge=0)
     lc_sub_grade: SubGrade = Field(examples=["B3"])  # type: ignore[valid-type]
     interest_rate: float = Field(gt=0, lt=0.4, description="offered annual rate, e.g. 0.12", examples=[0.12])
+
+
+@app.get("/", include_in_schema=False)
+def root() -> RedirectResponse:
+    """The bare URL opens the interactive docs instead of a 404."""
+    return RedirectResponse("/docs")
 
 
 @app.get("/health")

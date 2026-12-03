@@ -13,6 +13,11 @@ RISKY = {**GOOD, "annual_income": 28000, "loan_amount": 20000, "inq_last_6mths":
          "credit_history_months": 40}
 
 
+def test_root_redirects_to_docs():
+    r = client.get("/", follow_redirects=False)
+    assert r.status_code == 307 and r.headers["location"] == "/docs"
+
+
 def test_health_and_model():
     assert client.get("/health").json()["status"] == "ok"
     m = client.get("/model").json()
