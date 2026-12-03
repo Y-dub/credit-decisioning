@@ -1,0 +1,5 @@
+model,gini_validation,gini_test,ks_test
+Scorecard (10 application features),0.238753,0.251683,0.182261
+LightGBM (same features),0.26859,0.264595,0.189219
+LendingClub sub-grade (champion),0.240261,0.298098,0.21931
+Sub-grade + scorecard (challenger),0.276441,0.304972,0.221283

@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Download LendingClub data (2007-2013)
+        run: python scripts/download_data.py
+      - name: dbt build (models and data tests, including the leakage test)
+        run: dbt build --project-dir dbt --profiles-dir dbt
+      - name: Pipeline (models, reject inference experiment, strategy, artefact)
+        run: python run_pipeline.py --no-charts
+      - name: Tests
+        run: pytest -q
+      - name: API image builds and answers
+        run: |
+          docker build -t credit-api .
+          docker run -d -p 8080:8080 --name api credit-api
+          sleep 5
+          curl -fsS localhost:8080/health

@@ -1,0 +1,2 @@
+psi_score_dev_to_validation,psi_score_dev_to_test,scorecard_mean_pd_test,challenger_mean_pd_test,actual_bad_rate_test
+0.036921,0.021512,0.117501,0.126583,0.12326

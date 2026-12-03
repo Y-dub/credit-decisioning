@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: stg_loans
+    description: 36-month loans with a final outcome; LendingClub's grade and rate kept for comparison only.
+    data_tests:
+      - min_row_count:
+          arguments:
+            min_rows: 100000
+    columns:
+      - name: loan_id
+        data_tests: [unique, not_null]
+      - name: issue_date
+        data_tests: [not_null]
+      - name: is_bad
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: funded_amount
+        data_tests: [not_null]
+      - name: lc_grade
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [A, B, C, D, E, F, G]

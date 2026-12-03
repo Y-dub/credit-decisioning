@@ -1,0 +1,5 @@
+group,loans,bad_rate,profit,profit_per_loan
+both approve,48485,0.148603,15334319.780107,316.269357
+swap-in (challenger only),7110,0.076231,1238818.511814,174.236078
+swap-out (champion only),14054,0.185356,130109.909406,9.257856
+both decline,30773,0.065837,-3797984.535862,-123.419379

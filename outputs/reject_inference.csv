@@ -1,0 +1,6 @@
+method,gini_test,gini_declined_region,predicted_bad_rate_declined_region,actual_bad_rate_declined_region,predicted_bad_rate_all,actual_bad_rate_all
+accepts_only,0.256732,0.124056,0.145038,0.211232,0.110572,0.12326
+hard_cutoff,0.242935,0.110328,0.244303,0.211232,0.157721,0.12326
+fuzzy_augmentation,0.256576,0.124155,0.145076,0.211232,0.110549,0.12326
+parceling,0.2463,0.115288,0.175364,0.211232,0.130474,0.12326
+full_information,0.251683,0.120067,0.154497,0.211232,0.117501,0.12326

@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: fct_model_sample
+    description: Features, outcome, economics and sample label for every loan.
+    columns:
+      - name: loan_id
+        data_tests: [unique, not_null]
+      - name: sample
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [development, validation, test, excluded]
+  - name: fct_vintages
+    description: Bad rate and realised return by issue quarter and LendingClub grade.

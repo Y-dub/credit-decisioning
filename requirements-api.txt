@@ -1,0 +1,6 @@
+# Runtime for the decision API only (the Docker image): scoring uses the JSON artefact.
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+fastapi>=0.110
+uvicorn[standard]>=0.29

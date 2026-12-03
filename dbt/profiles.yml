@@ -1,0 +1,7 @@
+credit:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('CREDIT_DUCKDB_PATH', 'data/credit.duckdb') }}"
+      threads: 4

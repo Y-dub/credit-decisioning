@@ -1,0 +1,8 @@
+.venv
+data
+dbt
+outputs
+figures
+tests
+.git
+**/__pycache__

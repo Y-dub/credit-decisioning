@@ -1,0 +1,29 @@
+name: credit
+version: "1.0.0"
+config-version: 2
+profile: credit
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+vars:
+  raw_path: "data/loans_raw.parquet"   # relative to the repo root; dbt is run from there
+  development_start: "2009-01-01"     # 2007-08: tiny volumes and a different lending policy
+  validation_start: "2012-07-01"
+  test_start: "2013-01-01"
+
+models:
+  credit:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
